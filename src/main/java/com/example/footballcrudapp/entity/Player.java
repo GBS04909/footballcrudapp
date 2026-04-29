@@ -1,7 +1,7 @@
 package com.example.footballcrudapp.entity;
 
 import jakarta.persistence.*;
-
+//For git..a comment
 @Entity
 @Table(name="PL_PLAYERS")
 public class Player {
