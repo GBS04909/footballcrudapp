@@ -2,9 +2,13 @@ package com.example.footballcrudapp.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import java.io.Serializable;
+
 @Schema(description = "DTO for player response data")
-public class PlayerDTO {
-    
+public class PlayerDTO implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     @Schema(description = "Unique identifier of the player", example = "1", accessMode = Schema.AccessMode.READ_ONLY)
     private Integer playerId;
     

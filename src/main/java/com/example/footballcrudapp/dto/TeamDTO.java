@@ -2,12 +2,16 @@ package com.example.footballcrudapp.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import java.io.Serializable;
+
 @Schema(
     description = "Data Transfer Object for team response data",
     example = "{\"teamName\":\"Liverpool\",\"city\":\"Liverpool\",\"stadium\":\"Anfield\",\"managerName\":\"Arne Slot\",\"leaguePosition\":1,\"stadiumCapacity\":61276}"
 )
-public class TeamDTO {
-    
+public class TeamDTO implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     @Schema(description = "Name of the football team", example = "Liverpool", accessMode = Schema.AccessMode.READ_ONLY)
     private String teamName;
     

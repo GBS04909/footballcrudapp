@@ -1,1 +1,60 @@
-2026-04-29 08:53:23.772 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11h46m28s470ms74µs100ns).
+2026-05-04 11:12:35.420 [main] INFO  com.example.footballcrudapp.FootballcrudappApplication - Starting FootballcrudappApplication using Java 17.0.18 with PID 38080 (C:\workspace_cloud\footballcrudapp\target\classes started by GBS04909 in C:\workspace_cloud\footballcrudapp)
+2026-05-04 11:12:35.436 [main] DEBUG com.example.footballcrudapp.FootballcrudappApplication - Running with Spring Boot v3.5.13, Spring v6.2.17
+2026-05-04 11:12:35.439 [main] INFO  com.example.footballcrudapp.FootballcrudappApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-04 11:12:37.582 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-04 11:12:37.585 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-04 11:12:37.585 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.53]
+2026-05-04 11:12:37.649 [main] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-04 11:12:38.530 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-04 11:12:38.728 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./data/footballdb user=SA
+2026-05-04 11:12:38.729 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-04 11:12:40.843 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-04 11:12:40.893 [main] INFO  com.example.footballcrudapp.FootballcrudappApplication - Started FootballcrudappApplication in 5.923 seconds (process running for 7.08)
+2026-05-04 11:12:51.493 [http-nio-8080-exec-1] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-04 11:12:52.572 [http-nio-8080-exec-9] INFO  org.springdoc.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 765 ms
+2026-05-04 11:13:09.035 [http-nio-8080-exec-10] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | GET /api/players/7000
+2026-05-04 11:13:09.037 [http-nio-8080-exec-10] DEBUG com.example.footballcrudapp.service.PlayerService - [getPlayerById] Searching for player with id=7000
+2026-05-04 11:13:09.100 [http-nio-8080-exec-10] ERROR com.example.footballcrudapp.exception.GlobalExceptionHandler - [GlobalExceptionHandler] PlayerNotFound: player.not.found.by.id
+2026-05-04 11:13:09.106 [http-nio-8080-exec-10] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | GET /api/players/7000 | Status: 404 | Duration: 70ms
+2026-05-04 11:13:18.616 [http-nio-8080-exec-1] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | GET /api/players/7000
+2026-05-04 11:13:18.616 [http-nio-8080-exec-1] DEBUG com.example.footballcrudapp.service.PlayerService - [getPlayerById] Searching for player with id=7000
+2026-05-04 11:13:18.619 [http-nio-8080-exec-1] ERROR com.example.footballcrudapp.exception.GlobalExceptionHandler - [GlobalExceptionHandler] PlayerNotFound: player.not.found.by.id
+2026-05-04 11:13:18.621 [http-nio-8080-exec-1] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | GET /api/players/7000 | Status: 404 | Duration: 5ms
+2026-05-04 11:13:24.634 [http-nio-8080-exec-3] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | GET /api/players/7000
+2026-05-04 11:13:24.635 [http-nio-8080-exec-3] DEBUG com.example.footballcrudapp.service.PlayerService - [getPlayerById] Searching for player with id=7000
+2026-05-04 11:13:24.638 [http-nio-8080-exec-3] ERROR com.example.footballcrudapp.exception.GlobalExceptionHandler - [GlobalExceptionHandler] PlayerNotFound: player.not.found.by.id
+2026-05-04 11:13:24.640 [http-nio-8080-exec-3] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | GET /api/players/7000 | Status: 404 | Duration: 6ms
+2026-05-04 11:14:51.718 [http-nio-8080-exec-7] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | GET /api/players/team/Liverpoolddddd
+2026-05-04 11:14:51.719 [http-nio-8080-exec-7] DEBUG com.example.footballcrudapp.service.PlayerService - [getPlayersByTeam] Searching for players in team=Liverpoolddddd
+2026-05-04 11:14:51.836 [http-nio-8080-exec-7] INFO  com.example.footballcrudapp.service.PlayerService - [getPlayersByTeam] Found 0 players in team=Liverpoolddddd
+2026-05-04 11:14:51.838 [http-nio-8080-exec-7] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | GET /api/players/team/Liverpoolddddd | Status: 200 | Duration: 120ms
+2026-05-04 11:15:23.480 [http-nio-8080-exec-9] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | PUT /api/players/name/Abcd
+2026-05-04 11:15:23.540 [http-nio-8080-exec-9] INFO  com.example.footballcrudapp.service.PlayerService - [updatePlayerByName] Updating player with name=Abcd
+2026-05-04 11:15:23.549 [http-nio-8080-exec-9] ERROR com.example.footballcrudapp.exception.GlobalExceptionHandler - [GlobalExceptionHandler] PlayerNotFound: player.not.found.by.name
+2026-05-04 11:15:23.551 [http-nio-8080-exec-9] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | PUT /api/players/name/Abcd | Status: 404 | Duration: 71ms
+2026-05-04 11:15:36.139 [http-nio-8080-exec-10] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | PUT /api/players/name/Abcd
+2026-05-04 11:15:36.141 [http-nio-8080-exec-10] INFO  com.example.footballcrudapp.service.PlayerService - [updatePlayerByName] Updating player with name=Abcd
+2026-05-04 11:15:36.146 [http-nio-8080-exec-10] ERROR com.example.footballcrudapp.exception.GlobalExceptionHandler - [GlobalExceptionHandler] PlayerNotFound: player.not.found.by.name
+2026-05-04 11:15:36.148 [http-nio-8080-exec-10] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | PUT /api/players/name/Abcd | Status: 404 | Duration: 9ms
+2026-05-04 13:01:48.684 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m17s893ms43µs100ns).
+2026-05-04 15:34:09.216 [main] INFO  com.example.footballcrudapp.FootballcrudappApplication - Starting FootballcrudappApplication using Java 17.0.18 with PID 15196 (C:\workspace_cloud\footballcrudapp\target\classes started by gbs04909 in C:\workspace_cloud\footballcrudapp)
+2026-05-04 15:34:09.223 [main] DEBUG com.example.footballcrudapp.FootballcrudappApplication - Running with Spring Boot v3.5.13, Spring v6.2.17
+2026-05-04 15:34:09.225 [main] INFO  com.example.footballcrudapp.FootballcrudappApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-04 15:34:11.558 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-04 15:34:11.562 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-04 15:34:11.563 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.53]
+2026-05-04 15:34:11.687 [main] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-04 15:34:12.961 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-04 15:34:13.257 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./data/footballdb user=SA
+2026-05-04 15:34:13.258 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-04 15:34:15.445 [main] INFO  com.example.footballcrudapp.config.EmbeddedRedisConfig - >>> Embedded Redis start on port: 6379
+2026-05-04 15:34:17.130 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-04 15:34:17.178 [main] INFO  com.example.footballcrudapp.FootballcrudappApplication - Started FootballcrudappApplication in 8.413 seconds (process running for 9.562)
+2026-05-04 15:34:24.337 [http-nio-8080-exec-1] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-04 15:34:25.279 [http-nio-8080-exec-2] INFO  org.springdoc.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 693 ms
+2026-05-04 15:34:37.378 [http-nio-8080-exec-6] INFO  com.example.footballcrudapp.config.Interceptor - >>> Incoming Request  | DELETE /api/players/9000
+2026-05-04 15:34:37.380 [http-nio-8080-exec-6] DEBUG com.example.footballcrudapp.controller.PlayerController - [DELETE /api/players/9000] Request delete 
+2026-05-04 15:34:37.400 [http-nio-8080-exec-6] INFO  com.example.footballcrudapp.service.PlayerService - [deletePlayerById] Deleting player with id=9000
+2026-05-04 15:34:37.771 [http-nio-8080-exec-6] WARN  com.example.footballcrudapp.service.PlayerService - [deletePlayerById] Player not found with id=9000
+2026-05-04 15:34:37.779 [http-nio-8080-exec-6] ERROR com.example.footballcrudapp.exception.GlobalExceptionHandler - [GlobalExceptionHandler] PlayerNotFound: player.not.found.by.id
+2026-05-04 15:34:37.785 [http-nio-8080-exec-6] INFO  com.example.footballcrudapp.config.Interceptor - <<< Completed Request  | DELETE /api/players/9000 | Status: 404 | Duration: 407ms

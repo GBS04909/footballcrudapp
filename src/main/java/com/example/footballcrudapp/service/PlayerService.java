@@ -10,6 +10,8 @@ import com.example.footballcrudapp.mapper.PlayerMapper;
 import com.example.footballcrudapp.repository.PlayerRepository;
 import com.example.footballcrudapp.repository.TeamRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,6 +31,7 @@ public class PlayerService {
         this.playerMapper = playerMapper;
     }
 
+    @Cacheable(value="players", key = "'all'")
     public List<PlayerDTO> getAllPlayers() {
         log.debug("[getAllPlayers] Fetching all players");
         List<PlayerDTO> result = playerMapper.toDTOList(playerRepository.findAll());
@@ -36,6 +39,7 @@ public class PlayerService {
         return result;
     }
 
+    @Cacheable(value="players", key = "#id")
     public PlayerDTO getPlayerById(Integer id) {
         log.debug("[getPlayerById] Searching for player with id={}", id);
         Player player = playerRepository.findById(id)
@@ -52,6 +56,7 @@ public class PlayerService {
         return playerMapper.toDTO(player);
     }
 
+    @Cacheable(value="players", key = "'captains'")
     public List<PlayerDTO> getCaptains() {
         log.debug("[getCaptains] Fetching all captains");
         List<PlayerDTO> result = playerMapper.toDTOList(playerRepository.findByIsCaptain("Y"));
@@ -59,6 +64,7 @@ public class PlayerService {
         return result;
     }
 
+    @Cacheable(value="players", key = "'position:' + #position")
     public List<PlayerDTO> getPlayersByPosition(String position) {
         log.debug("[getPlayersByPosition] Searching for players at position={}", position);
         List<PlayerDTO> result = playerMapper.toDTOList(playerRepository.findByPosition(position));
@@ -66,6 +72,7 @@ public class PlayerService {
         return result;
     }
 
+    @Cacheable(value = "players", key = "'team:' + #teamName")
     public List<PlayerDTO> getPlayersByTeam(String teamName) {
         log.debug("[getPlayersByTeam] Searching for players in team={}", teamName);
         List<PlayerDTO> result = playerMapper.toDTOList(playerRepository.findByTeam_TeamName(teamName));
@@ -73,6 +80,7 @@ public class PlayerService {
         return result;
     }
 
+    @Cacheable(value = "players", key = "'captains:position:' + #position")
     public List<PlayerDTO> getCaptainsByPosition(String position) {
         log.debug("[getCaptainsByPosition] Searching for captains at position={}", position);
         List<Player> players = playerRepository.findByPosition(position).stream()
@@ -82,6 +90,7 @@ public class PlayerService {
         return playerMapper.toDTOList(players);
     }
 
+    @CacheEvict(value="players", allEntries = true)
     @Transactional
     public PlayerDTO createPlayer(PlayerCreateDTO playerDTO) {
         log.info("[createPlayer] Creating new player: {}", playerDTO.getPlayerName());
@@ -99,6 +108,7 @@ public class PlayerService {
         return saved;
     }
 
+    @CacheEvict(value = "players", allEntries = true)
     @Transactional
     public PlayerDTO updatePlayer(Integer id, PlayerUpdateDTO playerDTO) {
         log.info("[updatePlayer] Updating player with id={}", id);
@@ -118,6 +128,7 @@ public class PlayerService {
         return result;
     }
 
+    @CacheEvict(value = "players", allEntries = true)
     @Transactional
     public PlayerDTO updatePlayerByName(String playerName, PlayerUpdateDTO playerDTO) {
         log.info("[updatePlayerByName] Updating player with name={}", playerName);
@@ -137,6 +148,7 @@ public class PlayerService {
         return result;
     }
 
+    @CacheEvict(value = "players", allEntries = true)
     @Transactional
     public boolean deletePlayerById(Integer id) {
         log.info("[deletePlayerById] Deleting player with id={}", id);
@@ -149,6 +161,7 @@ public class PlayerService {
         return true;
     }
 
+    @CacheEvict(value = "players", allEntries = true)
     @Transactional
     public boolean deletePlayerByName(String playerName) {
         log.info("[deletePlayerByName] Deleting player with name={}", playerName);

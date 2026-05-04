@@ -9,6 +9,8 @@ import com.example.footballcrudapp.exception.FootballCrudException;
 import com.example.footballcrudapp.mapper.TeamMapper;
 import com.example.footballcrudapp.repository.TeamRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +29,7 @@ public class TeamService {
         this.teamMapper = teamMapper;
     }
 
+    @Cacheable(value = "teams", key = "'all'")
     public List<TeamDTO> getAllTeams() {
         log.debug("[getAllTeams] Fetching all teams");
         List<TeamDTO> result = teamMapper.toDTOList(teamRepository.findAll());
@@ -34,6 +37,7 @@ public class TeamService {
         return result;
     }
 
+    @Cacheable(value = "teams", key = "#id")
     public TeamDTO getTeamById(Integer id) {
         log.debug("[getTeamById] Searching for team with id={}", id);
         Team team = teamRepository.findById(id)
@@ -42,6 +46,7 @@ public class TeamService {
         return teamMapper.toDTO(team);
     }
 
+    @Cacheable(value = "teams", key = "'name:' + #teamName")
     public TeamDTO getTeamByName(String teamName) {
         log.debug("[getTeamByName] Searching for team with name={}", teamName);
         Team team = teamRepository.findByTeamName(teamName);
@@ -50,6 +55,7 @@ public class TeamService {
         return teamMapper.toDTO(team);
     }
 
+    @Cacheable(value = "teams", key = "'city:' + #city")
     public List<TeamDTO> getTeamsByCity(String city) {
         log.debug("[getTeamsByCity] Searching for teams in city={}", city);
         List<TeamDTO> result = teamMapper.toDTOList(teamRepository.findByCity(city));
@@ -57,6 +63,7 @@ public class TeamService {
         return result;
     }
 
+    @Cacheable(value = "teams", key = "'stadium:' + #stadium")
     public TeamDTO getTeamByStadium(String stadium) {
         log.debug("[getTeamByStadium] Searching for team with stadium={}", stadium);
         Team team = teamRepository.findByStadium(stadium);
@@ -65,6 +72,7 @@ public class TeamService {
         return teamMapper.toDTO(team);
     }
 
+    @Cacheable(value = "teams", key = "'manager:' + #managerName")
     public TeamDTO getTeamByManager(String managerName) {
         log.debug("[getTeamByManager] Searching for team with manager={}", managerName);
         Team team = teamRepository.findByManagerName(managerName);
@@ -73,6 +81,7 @@ public class TeamService {
         return teamMapper.toDTO(team);
     }
 
+    @Cacheable(value = "teams", key = "'position:' + #position")
     public TeamDTO getTeamByPosition(Integer position) {
         log.debug("[getTeamByPosition] Searching for team at position={}", position);
         Team team = teamRepository.findByLeaguePosition(position);
@@ -81,6 +90,7 @@ public class TeamService {
         return teamMapper.toDTO(team);
     }
 
+    @CacheEvict(value = "teams", allEntries = true)
     @Transactional
     public TeamDTO createTeam(TeamCreateDTO teamCreateDTO) {
         log.info("[createTeam] Creating new team: {}", teamCreateDTO.getTeamName());
@@ -101,6 +111,7 @@ public class TeamService {
         return saved;
     }
 
+    @CacheEvict(value = "teams", allEntries = true)
     @Transactional
     public TeamDTO updateTeam(Integer id, TeamUpdateDTO teamUpdateDTO) {
         log.info("[updateTeam] Updating team with id={}", id);
@@ -112,6 +123,7 @@ public class TeamService {
         return result;
     }
 
+    @CacheEvict(value = "teams", allEntries = true)
     @Transactional
     public TeamDTO updateManager(String teamName, UpdateManagerDTO updateManagerDTO) {
         log.info("[updateManager] Updating manager for team '{}'", teamName);
@@ -132,6 +144,7 @@ public class TeamService {
         return result;
     }
 
+    @CacheEvict(value = "teams", allEntries = true)
     @Transactional
     public boolean deleteTeamById(Integer id) {
         log.info("[deleteTeamById] Deleting team with id={}", id);
@@ -144,6 +157,7 @@ public class TeamService {
         return true;
     }
 
+    @CacheEvict(value = "teams", allEntries = true)
     @Transactional
     public boolean deleteTeamByName(String teamName) {
         log.info("[deleteTeamByName] Deleting team with name={}", teamName);
@@ -157,6 +171,7 @@ public class TeamService {
         return true;
     }
 
+    @CacheEvict(value = "teams", allEntries = true)
     @Transactional
     public TeamDTO updateLeaguePositionWithValidation(String teamName, Integer newPosition) {
         log.info("[updateLeaguePosition] Updating position for '{}' -> position {}", teamName, newPosition);
@@ -189,6 +204,7 @@ public class TeamService {
         return result;
     }
 
+    @Cacheable(value = "teams", key = "'top:' + #limit")
     public List<TeamDTO> getTopTeamsByCriteria(int limit) {
         log.debug("[getTopTeamsByCriteria] Fetching top {} teams", limit);
         List<TeamDTO> result = teamRepository.findAll().stream()
