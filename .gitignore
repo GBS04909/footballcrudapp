@@ -29,8 +29,9 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### MD ###
-*.md
+### Logs & DB ###
+logs/
+data/
 
 ### VS Code ###
 .vscode/
